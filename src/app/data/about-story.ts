@@ -573,11 +573,11 @@ export interface CodeContent {
 }
 
 /**
- * Horas de código desde que Sami empezó a trabajar en desarrollo (junio de 2024), de lunes
+ * Horas de código desde que Sami empezó a trabajar en desarrollo (septiembre de 2023), de lunes
  * a viernes a 8,5 h, restando ~32 días libres al año (vacaciones y festivos). Se recalcula cada
  * vez que se abre la página, así que crece sola.
  */
-const CODE_HOURS = workHoursSince(new Date(2024, 5, 1), { hoursPerDay: 8.5, daysOffPerYear: 32 });
+const CODE_HOURS = workHoursSince(new Date(2023, 8, 1), { hoursPerDay: 8.5, daysOffPerYear: 32 });
 
 export const CODE: CodeContent = {
   label: 'Capítulo 03',
@@ -594,9 +594,9 @@ export const CODE: CodeContent = {
   steps: [
     {
       state: 'done',
-      when: 'Septiembre 2023',
+      when: 'Septiembre 2022',
       title: 'Primer «Hola, mundo»',
-      description: 'Empecé el grado superior de Desarrollo de aplicaciones Web en CESUR: HTML, CSS y JavaScript.',
+      description: 'Empecé el grado superior de Desarrollo de aplicaciones Web en CESUR, mientras trabajaba: HTML, CSS y JavaScript.',
       // No es el ejercicio real (Sami no lo conserva): un «Hola, mundo» de HTML y JavaScript, lo que
       // cuenta el texto del grado superior. Por eso la etiqueta no dice «Captura».
       capture: {
@@ -611,11 +611,11 @@ export const CODE: CodeContent = {
         ],
       },
     },
-    // Camino real según Sami (corregido el 08/12/2026 con su CV): grado superior en CESUR desde
-    // septiembre de 2023, primer trabajo en junio de 2024 en el sector sanitario, y hoy soporte. La empresa no se nombra.
+    // Camino real según Sami (confirmado el 08/12/2026): grado superior en CESUR de septiembre de 2022
+    // a 2024, mientras trabajaba; primer trabajo en septiembre de 2023 en el sector sanitario, y hoy soporte. La empresa no se nombra.
     {
       state: 'current',
-      when: 'Junio 2024',
+      when: 'Septiembre 2023',
       title: 'Primer trabajo: sector sanitario',
       description: 'Registro Federado de Pacientes: el frontend en Angular, dentro de un equipo grande.',
       // La misma pantalla que la portada de su case study.
@@ -630,7 +630,7 @@ export const CODE: CodeContent = {
         },
       },
     },
-    { state: 'next', when: '2025', title: 'Creciendo en el sector sanitario' },
+    { state: 'next', when: '2024 – 2025', title: 'Creciendo en el sector sanitario' },
     {
       state: 'next',
       when: 'Hoy',
