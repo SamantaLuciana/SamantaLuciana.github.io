@@ -573,11 +573,11 @@ export interface CodeContent {
 }
 
 /**
- * Horas de código desde que Sami empezó a trabajar en desarrollo (septiembre de 2023), de lunes
+ * Horas de código desde que Sami empezó a trabajar en desarrollo (junio de 2024), de lunes
  * a viernes a 8,5 h, restando ~32 días libres al año (vacaciones y festivos). Se recalcula cada
  * vez que se abre la página, así que crece sola.
  */
-const CODE_HOURS = workHoursSince(new Date(2023, 8, 1), { hoursPerDay: 8.5, daysOffPerYear: 32 });
+const CODE_HOURS = workHoursSince(new Date(2024, 5, 1), { hoursPerDay: 8.5, daysOffPerYear: 32 });
 
 export const CODE: CodeContent = {
   label: 'Capítulo 03',
@@ -611,11 +611,11 @@ export const CODE: CodeContent = {
         ],
       },
     },
-    // Camino real según Sami (22/11/2026): bootcamp en 2022, primer trabajo en septiembre de 2023
-    // en el sector sanitario, y hoy soporte. La empresa no se nombra.
+    // Camino real según Sami (22/11/2026, fecha corregida el 08/12/2026 con su CV): bootcamp en 2022,
+    // primer trabajo en junio de 2024 en el sector sanitario, y hoy soporte. La empresa no se nombra.
     {
       state: 'current',
-      when: 'Septiembre 2023',
+      when: 'Junio 2024',
       title: 'Primer trabajo: sector sanitario',
       description: 'Registro Federado de Pacientes: el frontend en Angular, dentro de un equipo grande.',
       // La misma pantalla que la portada de su case study.
@@ -630,7 +630,7 @@ export const CODE: CodeContent = {
         },
       },
     },
-    { state: 'next', when: '2024 – 2025', title: 'Creciendo en el sector sanitario' },
+    { state: 'next', when: '2025', title: 'Creciendo en el sector sanitario' },
     {
       state: 'next',
       when: 'Hoy',
