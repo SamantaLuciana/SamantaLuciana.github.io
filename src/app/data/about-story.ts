@@ -594,11 +594,11 @@ export const CODE: CodeContent = {
   steps: [
     {
       state: 'done',
-      when: 'Enero 2022',
+      when: 'Septiembre 2023',
       title: 'Primer «Hola, mundo»',
-      description: 'Bootcamp de frontend. HTML, CSS y JavaScript nueve horas al día.',
+      description: 'Empecé el grado superior de Desarrollo de aplicaciones Web en CESUR: HTML, CSS y JavaScript.',
       // No es el ejercicio real (Sami no lo conserva): un «Hola, mundo» de HTML y JavaScript, lo que
-      // cuenta el texto del bootcamp. Por eso la etiqueta no dice «Captura».
+      // cuenta el texto del grado superior. Por eso la etiqueta no dice «Captura».
       capture: {
         label: 'Así empezó todo',
         kind: 'code',
@@ -611,8 +611,8 @@ export const CODE: CodeContent = {
         ],
       },
     },
-    // Camino real según Sami (22/11/2026, fecha corregida el 08/12/2026 con su CV): bootcamp en 2022,
-    // primer trabajo en junio de 2024 en el sector sanitario, y hoy soporte. La empresa no se nombra.
+    // Camino real según Sami (corregido el 08/12/2026 con su CV): grado superior en CESUR desde
+    // septiembre de 2023, primer trabajo en junio de 2024 en el sector sanitario, y hoy soporte. La empresa no se nombra.
     {
       state: 'current',
       when: 'Junio 2024',
