@@ -9,6 +9,6 @@ export const SITE: {
   email: 'samanta.luciana@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/samanta-luciana-dallesso',
   github: 'https://github.com/SamantaLuciana',
-  // Cuando esté el PDF: copiarlo a public/cv-samanta-dallesso.pdf y poner aquí '/cv-samanta-dallesso.pdf'.
-  cv: null,
+  // Versión sin teléfono (la completa la envía Sami). Para quitar el botón: null.
+  cv: '/cv-samanta-dallesso.pdf',
 };

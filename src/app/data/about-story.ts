@@ -636,7 +636,7 @@ export const CODE: CodeContent = {
       when: 'Hoy',
       title: 'Soporte en el sector sanitario',
       description:
-        'Doy soporte a una aplicación del sector sanitario, sobre todo en la parte de backend, y estoy aprendiendo a administrar Jira.',
+        'Doy soporte a una aplicación del sector sanitario, sobre todo en la parte de backend, y administro Jira.',
     },
   ],
 };
