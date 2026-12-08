@@ -1,0 +1,170 @@
+@import './styles/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Reglas que necesita Lenis (scroll suave); son las de su hoja de estilos oficial. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Colores de tema de un proyecto. Se aplican con la clase en un contenedor
+   y los usan la tarjeta de la Home y la página de detalle. */
+.theme-teal {
+  --theme-bg: var(--color-brand-secondary);
+  --theme-title: var(--color-text-on-brand);
+  --theme-text: var(--color-text-primary);
+  --theme-line: var(--color-border-default);
+  --theme-rule: var(--color-border-on-brand);
+  --theme-shadow: #0f5e5455;
+}
+.theme-dark {
+  --theme-bg: var(--color-bg-inverse);
+  --theme-title: var(--color-text-inverse);
+  --theme-text: var(--color-text-inverse);
+  --theme-line: var(--color-border-on-brand);
+  --theme-rule: var(--color-border-on-brand);
+  --theme-shadow: rgb(0 0 0 / 0.45);
+  /* Botón claro sobre fondo oscuro: en hover, burbuja rosa y texto oscuro; si no, se fundiría con
+     el fondo (spec 003, D14). */
+  --light-bubble: var(--color-brand-primary);
+  --light-fg-hover: var(--color-text-primary);
+  --light-ring: var(--color-text-inverse);
+}
+.theme-orange {
+  --theme-bg: var(--color-brand-tertiary);
+  --theme-title: var(--color-text-primary);
+  --theme-text: var(--color-text-primary);
+  --theme-line: var(--color-border-default);
+  --theme-rule: var(--color-border-default);
+  --theme-shadow: #8f4a1c55;
+}
+
+/* En un case study oscuro, el menú necesita fondo opaco para que su texto oscuro se lea. */
+:root:has(app-proyecto .theme-dark) {
+  --nav-pill-bg: var(--color-bg-surface);
+  /* Móvil: el botón «Menú» oscuro se perdería sobre el fondo oscuro. Toma el estilo del botón
+     «Cerrar» de Paper (spec 009). */
+  --nav-toggle-bg: var(--color-bg-canvas);
+  --nav-toggle-fg: var(--color-text-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-primary-strong);
+  outline-offset: 3px;
+}
+
+/* Etiqueta de sección en mayúsculas ("001 - Proyectos seleccionados"). */
+.eyebrow {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-caps);
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+}
+
+/* Etiqueta pequeña en mayúsculas, en peso medio ("Capítulo 02", "Epílogo"). */
+.label {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-caps);
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+/* Texto solo para lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--breakpoint-xl);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Factores de escala sin unidades: tan(atan2(a, b)) es a / b, aunque a y b sean longitudes.
+   --stage-scale encoge entre 1024 y 1439px lo que está colocado sobre el escenario de 1440px.
+   --phone-scale encoge por debajo de 390px lo que tiene medidas fijas del diseño móvil.
+   Fuera de esos rangos valen 1. El texto no se escala: solo posiciones, anchos e imágenes. */
+:root {
+  --stage-scale: 1;
+  --phone-scale: 1;
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  :root {
+    --stage-scale: tan(atan2(100vw, 1440px));
+  }
+}
+@media (max-width: 389px) {
+  :root {
+    --phone-scale: tan(atan2(100vw, 390px));
+  }
+}
+
+/* Móvil (Paper, nota «Adaptación móvil»): desktop first, el móvil es una adaptación hasta 767px.
+   Margen lateral de 24px y esquinas de sección de 32px (radius-lg) en lugar de 60px. */
+@media (max-width: 767px) {
+  :root {
+    --spacing-gutter: var(--spacing-6);
+    --radius-xl: var(--radius-lg);
+  }
+}

@@ -1,0 +1,126 @@
+/* Tokens del sistema de diseño. Fuente: Paper, archivo "Samanta portfolio". */
+:root {
+  /* Color · primitivos */
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #FBF7EE;
+  --color-neutral-100: #F7F0E0;
+  --color-neutral-300: #CFC9BC;
+  --color-neutral-400: #A8A49B;
+  --color-neutral-600: #6B675F;
+  --color-neutral-900: #282828;
+  --color-neutral-950: #1C1C1C;
+  --color-pink-100: #FFE0E5;
+  --color-pink-500: #FB768C;
+  --color-pink-600: #D93F55;
+  --color-pink-800: #A3283C;
+  --color-teal-100: #D2F3EE;
+  --color-teal-500: #20C1AD;
+  --color-teal-800: #0F6B60;
+  --color-orange-100: #FFE6D6;
+  --color-orange-500: #FFA269;
+  --color-orange-800: #8F4A1C;
+  --color-yellow-100: #FDEFD0;
+  --color-yellow-800: #8A5A00;
+
+  /* Color · semánticos */
+  --color-bg-canvas: var(--color-neutral-100);
+  --color-bg-surface: var(--color-neutral-0);
+  --color-bg-subtle: var(--color-neutral-50);
+  --color-bg-inverse: var(--color-neutral-900);
+  --color-bg-code: var(--color-neutral-950);
+  --color-brand-primary: var(--color-pink-500);
+  --color-brand-primary-strong: var(--color-pink-600);
+  --color-brand-secondary: var(--color-teal-500);
+  --color-brand-tertiary: var(--color-orange-500);
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-inverse: var(--color-neutral-100);
+  --color-text-inverse-secondary: var(--color-neutral-300);
+  --color-text-inverse-tertiary: var(--color-neutral-400);
+  /* Solo display decorativo (>=40px bold): no cumple AA. */
+  --color-text-on-brand: var(--color-neutral-0);
+  --color-text-accent: var(--color-pink-800);
+  --color-text-accent-inverse: var(--color-pink-500);
+  --color-border-default: var(--color-neutral-900);
+  --color-border-on-brand: var(--color-neutral-0);
+  --color-border-inverse: #F7F0E033;
+  --color-status-success-bg: var(--color-teal-100);
+  --color-status-success-fg: var(--color-teal-800);
+  --color-status-warning-bg: var(--color-yellow-100);
+  --color-status-warning-fg: var(--color-yellow-800);
+  --color-status-danger-bg: var(--color-pink-100);
+  --color-status-danger-fg: var(--color-pink-800);
+
+  /* Tipografía */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --text-caption: 13px;
+  --text-label: 14px;
+  --text-body-sm: 16px;
+  --text-body: 18px;
+  --text-body-lg: 20px;
+  --text-lead: 26px;
+  --text-heading-sm: 40px;
+  --text-heading-md: 56px;
+  --text-heading-lg: 64px;
+  --text-heading-xl: 96px;
+  --text-display-sm: 120px;
+  --text-display-md: 140px;
+  --text-display-lg: 160px;
+  --text-display-xl: 220px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-body: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-caps: 0.08em;
+  --leading-display: 88%;
+  --leading-heading: 110%;
+  --leading-snug: 130%;
+  --leading-body: 150%;
+
+  /* Opacidad */
+  --opacity-pattern: 60%;
+  --opacity-muted: 70%;
+
+  /* Layout */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  --container-content: 1328px;
+
+  /* Espaciado */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-14: 56px;
+  --spacing-16: 64px;
+  --spacing-18: 72px;
+  --spacing-24: 96px;
+  --spacing-30: 120px;
+  --spacing-35: 140px;
+  --spacing-40: 160px;
+  --spacing-60: 240px;
+  --spacing-grid-gap: var(--spacing-6);
+  --spacing-card: var(--spacing-8);
+  --spacing-nav-top: var(--spacing-10);
+  --spacing-gutter: var(--spacing-14);
+  --spacing-stack-md: var(--spacing-16);
+  --spacing-stack-lg: var(--spacing-30);
+  --spacing-section: var(--spacing-35);
+  --spacing-section-lg: var(--spacing-40);
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-xl: 60px;
+  --radius-full: 999px;
+}
