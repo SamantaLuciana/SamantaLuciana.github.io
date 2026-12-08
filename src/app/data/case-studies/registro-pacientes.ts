@@ -5,7 +5,7 @@ export const REGISTRO_PACIENTES: CaseStudy = {
     'Un registro compartido entre comunidades autónomas: el dato clínico se queda en su origen y el registro sabe a quién preguntar.',
   facts: [
     { label: 'Rol', value: 'Frontend' },
-    { label: 'Año', value: '2024 – 2025' },
+    { label: 'Año', value: '2023 – 2025' },
     { label: 'Equipo', value: 'Equipo amplio' },
     { label: 'Stack', value: 'Angular · Spring Boot · PostgreSQL · HL7 FHIR' },
   ],
