@@ -17,7 +17,7 @@ export type ButtonVariant = 'cta-light' | 'cta-dark' | 'contact-outline' | 'cont
     <!-- Paper, «Sistema · Componentes» → «Estados · hover y pressed». La burbuja va detrás del
          texto; la flecha son dos copias: una sale por la derecha y la otra entra por la izquierda. -->
     <ng-template #content>
-      <span class="btn__clip" aria-hidden="true"><span class="btn__bubble"></span></span>
+      <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
       <span class="btn__label"><ng-content /></span>
       @if (arrow()) {
         <span class="btn__icon" aria-hidden="true">
@@ -74,7 +74,8 @@ export type ButtonVariant = 'cta-light' | 'cta-dark' | 'contact-outline' | 'cont
       display: inline-flex;
       align-items: center;
       gap: var(--spacing-3);
-      overflow: hidden;
+      /* Sin overflow: hidden: recortaría la burbuja en el borde interior (ver .bubble-clip en
+         styles.css). Ya la recorta su propia capa. */
       border: 1px solid var(--border, transparent);
       border-radius: var(--radius-full);
       background: var(--bg);
@@ -133,27 +134,7 @@ export type ButtonVariant = 'cta-light' | 'cta-dark' | 'contact-outline' | 'cont
     .btn__label {
       white-space: nowrap;
     }
-    /* Burbuja. Primero era un círculo enorme (el doble de la diagonal) que se escalaba desde el
-       cursor; mientras se animaba, el navegador lo pintaba en una capa aparte y a veces dejaba
-       restos fuera del botón. Ahora es una capa del tamaño exacto del botón y lo que crece es su
-       recorte circular (clip-path), centrado en --x/--y (directiva Bubble): se ve igual y no
-       existe nada fuera del botón. La pieza exterior le da la forma de cápsula sin recortar el
-       anillo del foco, que se dibuja por fuera del botón. */
-    .btn__clip {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      border-radius: inherit;
-      pointer-events: none;
-    }
-    .btn__bubble {
-      position: absolute;
-      inset: 0;
-      background: var(--bubble);
-      clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
-      transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    /* La burbuja (.bubble-clip y .bubble) es común a todos los botones: está en styles.css. */
     .btn__icon {
       position: relative;
       flex-shrink: 0;
@@ -174,10 +155,6 @@ export type ButtonVariant = 'cta-light' | 'cta-dark' | 'contact-outline' | 'cont
 
     /* Hover solo con ratón: en táctil se quedaría pegado (R7). */
     @media (hover: hover) {
-      a.btn:hover .btn__bubble {
-        clip-path: circle(calc(var(--d, 600px) / 2) at var(--x, 50%) var(--y, 50%));
-        transition-duration: 0.5s;
-      }
       a.btn:hover {
         border-color: var(--border-hover, var(--border, transparent));
         color: var(--fg-hover);
@@ -195,10 +172,6 @@ export type ButtonVariant = 'cta-light' | 'cta-dark' | 'contact-outline' | 'cont
       color: var(--fg-hover);
       outline: 2px solid var(--ring);
       outline-offset: 3px;
-    }
-    a.btn:focus-visible .btn__bubble {
-      clip-path: circle(calc(var(--d, 600px) / 2) at var(--x, 50%) var(--y, 50%));
-      transition-duration: 0.5s;
     }
     a.btn:focus-visible .btn__arrow--out {
       translate: 120% 0;
@@ -222,24 +195,13 @@ export type ButtonVariant = 'cta-light' | 'cta-dark' | 'contact-outline' | 'cont
       opacity: 0.7;
       cursor: not-allowed;
     }
-    .btn--disabled .btn__bubble {
+    .btn--disabled .bubble {
       display: none;
     }
 
     /* Movimiento reducido: el fondo pasa al color de la burbuja con un fundido, sin círculo que
        crezca ni flecha que se mueva. El pressed se mantiene (R8). */
     @media (prefers-reduced-motion: reduce) {
-      .btn__bubble,
-      a.btn:hover .btn__bubble,
-      a.btn:focus-visible .btn__bubble {
-        clip-path: none;
-        opacity: 0;
-        transition: opacity 0.15s;
-      }
-      a.btn:hover .btn__bubble,
-      a.btn:focus-visible .btn__bubble {
-        opacity: 1;
-      }
       .btn__arrow,
       a.btn:hover .btn__arrow--out,
       a.btn:focus-visible .btn__arrow--out {

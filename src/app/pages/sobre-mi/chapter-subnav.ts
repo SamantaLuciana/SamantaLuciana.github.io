@@ -11,6 +11,7 @@ import {
 import type { gsap } from 'gsap';
 import { EASE } from '../../data/motion';
 import { MotionKit, MotionService } from '../../services/motion';
+import { Bubble } from '../../components/bubble';
 import { ScrollService } from '../../services/scroll';
 
 /**
@@ -21,6 +22,7 @@ import { ScrollService } from '../../services/scroll';
  */
 @Component({
   selector: 'app-chapter-subnav',
+  imports: [Bubble],
   template: `
     <nav [class.visible]="visible()" [attr.inert]="visible() ? null : ''" [attr.aria-label]="label()">
       <div class="track">
@@ -29,11 +31,12 @@ import { ScrollService } from '../../services/scroll';
           @for (chip of chips(); track chip.target; let index = $index) {
             <li>
               <a
+                appBubble
                 [href]="'#' + chip.target"
                 [class.active]="index === active()"
                 [attr.aria-current]="index === active() ? 'true' : null"
                 (click)="goTo(chip.target, $event)"
-                >{{ chip.label }}</a
+                ><span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>{{ chip.label }}</a
               >
             </li>
           }
@@ -84,7 +87,11 @@ import { ScrollService } from '../../services/scroll';
       padding: 0;
       list-style: none;
     }
+    /* Burbuja común (styles.css), gris al 15 % como los ítems del menú (spec 014). La chip activa
+       ya tiene el relleno negro, así que no lleva burbuja. */
     a {
+      position: relative;
+      isolation: isolate;
       display: block;
       padding: 8px var(--spacing-4);
       border-radius: var(--radius-full);
@@ -97,6 +104,9 @@ import { ScrollService } from '../../services/scroll';
     }
     a.active {
       color: var(--color-text-inverse);
+    }
+    a.active .bubble {
+      display: none;
     }
     @media (max-width: 1023px) {
       nav {

@@ -134,9 +134,10 @@ import { ScrollService } from '../../services/scroll';
       width: min(1160px, 100%);
       margin: clamp(64px, 9vw, 132px) auto 0;
     }
+    /* Paper dice 28px; Sami pidió el mismo radio en todas las imágenes de proyecto (09/12/2026). */
     .shot {
       overflow: clip;
-      border-radius: 28px;
+      border-radius: var(--radius-md);
       background: var(--color-bg-surface);
       box-shadow: 0 40px 80px var(--theme-shadow);
     }

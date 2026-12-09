@@ -5,11 +5,12 @@ import { ChapterCoverContent } from '../../data/about';
 import { EASE, STAGGER } from '../../data/motion';
 import { MotionService } from '../../services/motion';
 import { ScrollService } from '../../services/scroll';
+import { Bubble } from '../../components/bubble';
 
 /** Portada de un capítulo: etiqueta, título grande, introducción y subíndice de temas. */
 @Component({
   selector: 'app-about-chapter',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, Bubble],
   template: `
     <section [id]="content().id">
       <div class="stage">
@@ -32,10 +33,12 @@ import { ScrollService } from '../../services/scroll';
               @for (chip of content().chips; track chip.target; let index = $index) {
                 <li>
                   <a
+                    appBubble
                     [href]="'#' + chip.target"
                     [class.active]="index === content().activeChip"
                     [attr.aria-current]="index === content().activeChip ? 'true' : null"
                     (click)="goTo(chip.target, $event)"
+                    ><span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span
                     ><span class="chip-letter">{{ chip.label.split('· ')[0] }}· </span>{{ chip.label.split('· ')[1] ?? chip.label }}</a
                   >
                 </li>
@@ -128,7 +131,11 @@ import { ScrollService } from '../../services/scroll';
       padding: 0;
       list-style: none;
     }
+    /* Burbuja común (styles.css), gris al 15 % como los ítems del menú (spec 014); antes el hover
+       solo cambiaba el fondo. La chip activa no lleva burbuja. */
     li a {
+      position: relative;
+      isolation: isolate;
       display: block;
       padding: 8px var(--spacing-4);
       border: 1px solid var(--color-border-default);
@@ -138,12 +145,12 @@ import { ScrollService } from '../../services/scroll';
       line-height: 18px;
       text-decoration: none;
     }
-    li a:hover {
-      background: var(--color-bg-subtle);
-    }
     li a.active {
       background: var(--color-bg-inverse);
       color: var(--color-text-inverse);
+    }
+    li a.active .bubble {
+      display: none;
     }
     /* Colocado con variables: NgOptimizedImage borra inset y con él el left/top en línea; y así
        la versión móvil puede cambiar posición y tamaño. */

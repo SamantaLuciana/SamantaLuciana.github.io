@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Component, computed, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 
 import { ImageAsset } from '../data/models';
+import { Bubble } from './bubble';
 
 /**
  * Visor de imágenes ampliadas (lightbox) sobre la página. Spec 011.
@@ -15,6 +16,7 @@ import { ImageAsset } from '../data/models';
  */
 @Component({
   selector: 'app-image-viewer',
+  imports: [Bubble],
   template: `
     <dialog
       #dialog
@@ -36,19 +38,22 @@ import { ImageAsset } from '../data/models';
         @if (images().length > 1) {
           <p class="counter" aria-live="polite">{{ index() + 1 }} / {{ images().length }}</p>
           <div class="nav">
-            <button type="button" aria-label="Captura anterior" (click)="step(-1)">
+            <button type="button" appBubble aria-label="Captura anterior" (click)="step(-1)">
+              <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
               <svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
-            <button type="button" aria-label="Captura siguiente" (click)="step(1)">
+            <button type="button" appBubble aria-label="Captura siguiente" (click)="step(1)">
+              <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
               <svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
           </div>
         }
-        <button type="button" class="close" (click)="close()">
+        <button type="button" class="close" appBubble (click)="close()">
+          <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
           Cerrar
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -136,10 +141,11 @@ import { ImageAsset } from '../data/models';
       font: inherit;
       font-size: var(--text-body-sm);
       cursor: pointer;
-      transition: opacity 150ms ease;
-    }
-    button:hover {
-      opacity: 0.85;
+      /* Burbuja común (styles.css; spec 014). Rosa y no oscura: el visor está sobre un fondo casi
+         negro y una burbuja oscura borraría el botón. Antes el hover solo bajaba la opacidad. */
+      --bubble: var(--color-brand-primary);
+      position: relative;
+      isolation: isolate;
     }
     button:focus-visible {
       outline: 3px solid var(--color-brand-primary);

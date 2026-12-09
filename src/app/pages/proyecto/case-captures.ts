@@ -120,6 +120,13 @@ import { CaseStudy } from '../../data/models';
     figure {
       margin: 0;
     }
+    /* Esquinas redondeadas de 20px (lo pidió Sami, 09/12/2026: primero 32px, «un poco menos»). Se redondea
+       la imagen y no se recorta la figura, para no cortar el anillo del foco. En móvil la figura
+       recorta (D13) con el mismo radio. */
+    .zoom,
+    .zoom img {
+      border-radius: var(--radius-md);
+    }
     figure img {
       display: block;
       width: 100%;
@@ -196,7 +203,8 @@ import { CaseStudy } from '../../data/models';
       margin: 0;
       height: clamp(320px, 55vw, 800px);
       overflow: clip;
-      border-radius: var(--radius-lg);
+      /* El mismo radio que el resto de imágenes de proyecto (Sami, 09/12/2026). */
+      border-radius: var(--radius-md);
       background: var(--color-bg-inverse);
     }
     video {
@@ -289,6 +297,7 @@ import { CaseStudy } from '../../data/models';
       /* En móvil no hay hover: la lupa se ve siempre, más pequeña. */
       .zoom {
         height: 100%;
+        border-radius: var(--radius-md);
       }
       .zoom-hint {
         top: var(--spacing-3);

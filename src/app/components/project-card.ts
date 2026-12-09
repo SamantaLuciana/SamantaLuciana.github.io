@@ -170,10 +170,13 @@ import { Button } from './button';
       /* El export incluye la rotación y la sombra: se compensa su caja ampliada. */
       margin: 0 -10px -13px 0;
     }
+    /* Esquinas redondeadas de 20px (lo pidió Sami, 09/12/2026: primero 28px, «un poco menos»).
+       En móvil ya las tiene el recorte .frame, con el mismo radio. */
     .mockup {
       display: block;
       width: 100%;
       height: auto;
+      border-radius: var(--radius-md);
     }
     .sticker {
       position: absolute;

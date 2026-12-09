@@ -14,6 +14,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { Bubble } from './bubble';
 
 /**
  * Marca cada diapositiva dentro de `<app-carousel>`. Le da el rol accesible,
@@ -53,6 +54,7 @@ export class CarouselSlide {
  */
 @Component({
   selector: 'app-carousel',
+  imports: [Bubble],
   host: { '(window:resize)': 'measure()' },
   template: `
     <div
@@ -86,9 +88,11 @@ export class CarouselSlide {
             @if (canAutoplay()) {
               <button
                 type="button"
+                appBubble
                 [attr.aria-label]="userPaused() ? 'Reanudar movimiento automático' : 'Pausar movimiento automático'"
                 (click)="userPaused.set(!userPaused())"
               >
+                <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
                 @if (userPaused()) {
                   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
                     <path d="M6 4l10 6-10 6z" fill="currentColor" />
@@ -100,7 +104,8 @@ export class CarouselSlide {
                 }
               </button>
             }
-            <button type="button" aria-label="Anterior" [disabled]="atStart()" (click)="step(-1)">
+            <button type="button" appBubble aria-label="Anterior" [disabled]="atStart()" (click)="step(-1)">
+              <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
               <svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true">
                 <path
                   d="M16 10H4M9 5l-5 5 5 5"
@@ -112,7 +117,8 @@ export class CarouselSlide {
                 />
               </svg>
             </button>
-            <button type="button" aria-label="Siguiente" [disabled]="atEnd()" (click)="step(1)">
+            <button type="button" appBubble aria-label="Siguiente" [disabled]="atEnd()" (click)="step(1)">
+              <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
               <svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true">
                 <path
                   d="M4 10h12M11 5l5 5-5 5"
@@ -189,8 +195,23 @@ export class CarouselSlide {
       cursor: pointer;
       transition: opacity 150ms ease;
     }
-    button:hover:not(:disabled) {
-      opacity: 0.85;
+    /* Burbuja común (styles.css; spec 014, D20): botón oscuro → burbuja rosa y flecha oscura.
+       Antes el hover solo bajaba la opacidad. */
+    .buttons button {
+      --bubble: var(--color-brand-primary);
+      position: relative;
+      isolation: isolate;
+    }
+    @media (hover: hover) {
+      .buttons button:hover:not(:disabled) {
+        color: var(--color-text-primary);
+      }
+    }
+    .buttons button:focus-visible {
+      color: var(--color-text-primary);
+    }
+    .buttons button:disabled .bubble {
+      display: none;
     }
     button:disabled {
       opacity: 0.3;

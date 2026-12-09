@@ -95,6 +95,8 @@ a {
      «Cerrar» de Paper (spec 009). */
   --nav-toggle-bg: var(--color-bg-canvas);
   --nav-toggle-fg: var(--color-text-primary);
+  --nav-toggle-bubble: var(--color-bg-inverse);
+  --nav-toggle-fg-hover: var(--color-text-inverse);
 }
 
 :focus-visible {
@@ -132,6 +134,69 @@ a {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Burbuja de hover (Paper, «Estados · hover y pressed»; specs 003 y 014). Se usa así:
+   <button appBubble> <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span> …
+   El elemento con appBubble necesita position: relative e isolation: isolate, y pone el color en
+   --bubble (y el del texto en su propio :hover). La directiva Bubble fija --x/--y (por dónde entra o
+   sale el puntero) y --d (el doble de la diagonal).
+   El círculo se coloca con left/top, que cambian de golpe, y solo se anima su recorte, de 0 a todo
+   el círculo: así nace justo donde entra el ratón. Antes se animaba circle(R at x y) entero y el
+   centro viajaba desde la salida anterior (spec 014). La pieza exterior recorta con la forma del
+   elemento, así que nada se ve fuera de él (spec 003). */
+/* 1px por fuera del fondo del botón: si el recorte acabara justo donde acaba el fondo, en
+   posiciones con decimales el borde suavizado de los dos se mezcla y asoma un hilo del fondo
+   (lo vio Sami en «Ver proyecto», 09/12/2026). Con el borde de 1px de app-button, coincide con
+   su borde exterior. */
+.bubble-clip {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.bubble {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--d, 300px);
+  height: var(--d, 300px);
+  translate: -50% -50%;
+  background: var(--bubble, color-mix(in srgb, var(--color-bg-inverse) 15%, transparent));
+  clip-path: circle(0);
+  transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Solo con ratón: en táctil se quedaría pegada (spec 003, R7). */
+@media (hover: hover) {
+  [appBubble]:hover .bubble {
+    clip-path: circle(50%);
+    transition-duration: 0.9s;
+  }
+}
+/* Teclado: la misma burbuja, desde el centro. */
+[appBubble]:focus-visible .bubble {
+  clip-path: circle(50%);
+  transition-duration: 0.9s;
+}
+/* Movimiento reducido: sin círculo que crece, solo un fundido del color. */
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  [appBubble]:focus-visible .bubble {
+    clip-path: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  [appBubble]:hover .bubble {
+    clip-path: none;
+    opacity: 1;
+  }
 }
 
 .container {

@@ -61,10 +61,12 @@ interface NavLink {
           #toggle
           type="button"
           class="toggle"
+          appBubble
           aria-controls="menu-movil"
           [attr.aria-expanded]="open()"
           (click)="show()"
         >
+          <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
           Menú
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M3 7h14M3 13h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -87,7 +89,8 @@ interface NavLink {
         <a routerLink="/" class="logo" (click)="close()">
           <img ngSrc="images/logo-sd.png" alt="Samanta Dallesso, inicio" width="128" height="86" />
         </a>
-        <button #closeButton type="button" class="close" (click)="close()">
+        <button #closeButton type="button" class="close" appBubble (click)="close()">
+          <span class="bubble-clip" aria-hidden="true"><span class="bubble"></span></span>
           Cerrar
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -181,33 +184,9 @@ interface NavLink {
       line-height: var(--leading-snug);
       text-decoration: none;
     }
-    /* Recorte con forma de cápsula (ver el botón): sin él asomaban restos en las esquinas. */
-    .desktop .bubble-clip {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      border-radius: inherit;
-      pointer-events: none;
-    }
-    /* Capa del tamaño del enlace con un recorte circular que crece desde el cursor (ver el botón):
-       nada existe fuera del enlace, así que no puede dejar restos. */
-    .desktop .bubble {
-      position: absolute;
-      inset: 0;
-      background: color-mix(in srgb, var(--color-bg-inverse) 15%, transparent);
-      clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
-      transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @media (hover: hover) {
-      .desktop a:not(.active):hover .bubble {
-        clip-path: circle(calc(var(--d, 300px) / 2) at var(--x, 50%) var(--y, 50%));
-        transition-duration: 0.5s;
-      }
-    }
-    .desktop a:not(.active):focus-visible .bubble {
-      clip-path: circle(calc(var(--d, 300px) / 2) at var(--x, 50%) var(--y, 50%));
-      transition-duration: 0.5s;
+    /* Burbuja común (styles.css): gris al 15 %, como en Paper. */
+    .desktop a:not(.active) {
+      --bubble: color-mix(in srgb, var(--color-bg-inverse) 15%, transparent);
     }
     .desktop a:focus-visible {
       outline: 2px solid var(--color-text-primary);
@@ -219,19 +198,6 @@ interface NavLink {
     }
     .desktop a.active .bubble {
       display: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .desktop .bubble,
-      .desktop a:not(.active):hover .bubble,
-      .desktop a:not(.active):focus-visible .bubble {
-        clip-path: none;
-        opacity: 0;
-        transition: opacity 0.15s;
-      }
-      .desktop a:not(.active):hover .bubble,
-      .desktop a:not(.active):focus-visible .bubble {
-        opacity: 1;
-      }
     }
     /* Botones de píldora del menú móvil («Menú» y «Cerrar»): 44px de alto como mínimo. */
     .toggle,
@@ -249,11 +215,30 @@ interface NavLink {
       line-height: var(--leading-snug);
       letter-spacing: normal;
       cursor: pointer;
+      position: relative;
+      isolation: isolate;
     }
     /* Sobre fondo oscuro (case study de tema oscuro), styles.css cambia estas variables. */
     .toggle {
+      --bubble: var(--nav-toggle-bubble, var(--color-brand-primary));
       background: var(--nav-toggle-bg, var(--color-bg-inverse));
       color: var(--nav-toggle-fg, var(--color-text-inverse));
+    }
+    /* Burbuja (spec 014, D20): botón oscuro → rosa con texto oscuro; botón claro → oscura con
+       texto claro. */
+    @media (hover: hover) {
+      .toggle:hover {
+        color: var(--nav-toggle-fg-hover, var(--color-text-primary));
+      }
+      .close:hover {
+        color: var(--color-text-inverse);
+      }
+    }
+    .toggle:focus-visible {
+      color: var(--nav-toggle-fg-hover, var(--color-text-primary));
+    }
+    .close:focus-visible {
+      color: var(--color-text-inverse);
     }
     /* «Menú» y «Cerrar» solo tienen pressed (spec 003, R7): se encogen y rebotan al soltar. */
     .toggle,
@@ -266,6 +251,7 @@ interface NavLink {
       transition: scale 0.1s ease-out;
     }
     .close {
+      --bubble: var(--color-bg-inverse);
       display: flex;
       background: var(--color-bg-canvas);
       color: var(--color-text-primary);
