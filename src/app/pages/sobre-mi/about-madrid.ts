@@ -86,9 +86,10 @@ import { MOBILE, riseLines } from './mobile-motion';
       width: calc(1040px * var(--stage-scale));
       height: calc(600px * var(--stage-scale));
       margin: 0;
-      padding: var(--spacing-2);
+      /* Marco gris fino (4px) y parejo: la curva de fuera es la de las fotos más el grosor. */
+      padding: var(--spacing-1);
       overflow: clip;
-      border-radius: var(--radius-lg);
+      border-radius: calc(var(--radius-sm) + var(--spacing-1));
       background: var(--color-neutral-300);
     }
     /* 12 fotos: 6 columnas × 2 filas que llenan el contenedor. Así cada hueco es vertical, como
@@ -97,7 +98,7 @@ import { MOBILE, riseLines } from './mobile-motion';
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: var(--spacing-2);
+      gap: var(--spacing-1);
       height: 100%;
       margin: 0;
       padding: 0;
@@ -200,7 +201,7 @@ import { MOBILE, riseLines } from './mobile-motion';
         inset: auto;
         width: 100%;
         height: 420px;
-        border-radius: var(--radius-md);
+        border-radius: calc(var(--radius-sm) + var(--spacing-1));
       }
       .mosaic {
         grid-template-columns: repeat(3, 1fr);

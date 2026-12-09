@@ -233,6 +233,7 @@ import { MOBILE, riseLines } from './mobile-motion';
       width: 440px;
       margin: 0;
       padding: var(--spacing-4) var(--spacing-4) 20px;
+      border-radius: var(--radius-sm);
       background: var(--color-bg-surface);
       box-shadow: 0 24px 48px rgb(40 40 40 / 0.2);
       transform-origin: 0 0;
@@ -241,7 +242,8 @@ import { MOBILE, riseLines } from './mobile-motion';
       box-shadow: 0 32px 64px rgb(40 40 40 / 0.3);
     }
     .card app-photo {
-      --photo-radius: 0;
+      /* Marco de 8px y foto de 4px, como las polaroids. */
+      --photo-radius: calc(var(--radius-sm) / 2);
     }
     figcaption {
       display: flex;

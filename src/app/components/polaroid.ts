@@ -36,7 +36,9 @@ export type PolaroidTone = 'yellow' | 'teal' | 'orange' | 'neutral';
     }
     /* Medidas con variables: un contenedor puede cambiarlas (p. ej. en móvil) con
        --polaroid-width, --polaroid-photo-height, --polaroid-inset, --polaroid-chin,
-       --polaroid-shadow y --polaroid-caption (display del pie). */
+       --polaroid-shadow y --polaroid-caption (display del pie).
+       Esquinas suaves: el marco, 8px; la foto, 4px, para que el redondeo
+       de dentro acompañe al de fuera. */
     figure {
       display: flex;
       flex-direction: column;
@@ -45,6 +47,7 @@ export type PolaroidTone = 'yellow' | 'teal' | 'orange' | 'neutral';
       margin: 0;
       padding: var(--polaroid-inset, var(--inset)) var(--polaroid-inset, var(--inset)) var(--polaroid-chin, var(--chin));
       background: var(--color-bg-surface);
+      border-radius: var(--radius-sm);
       box-shadow: var(--polaroid-shadow, 0 24px 48px rgb(40 40 40 / 0.2));
     }
     .photo {
@@ -54,6 +57,8 @@ export type PolaroidTone = 'yellow' | 'teal' | 'orange' | 'neutral';
       align-items: center;
       justify-content: center;
       height: var(--polaroid-photo-height, var(--photo-h));
+      overflow: clip;
+      border-radius: calc(var(--radius-sm) / 2);
     }
     .photo img {
       object-fit: cover;

@@ -190,11 +190,13 @@ import { MotionService } from '../../services/motion';
       font-weight: var(--font-weight-bold);
       letter-spacing: var(--tracking-heading);
       line-height: 48px;
+      white-space: nowrap;
     }
     dt {
       color: var(--color-text-inverse-tertiary);
       font-size: var(--text-label);
       line-height: 18px;
+      white-space: nowrap;
     }
 
     /* Móvil (Paper, «Sobre mí — Móvil» · T1): todo apilado; la ruta usa su propia curva (geo). */
@@ -291,7 +293,9 @@ export class AboutMove {
    * El "2017" no se anima (decisión de Sami): el protagonista es el vuelo.
    * - 0–75%: la ruta se dibuja (DrawSVG sobre la máscara) y el avión la sigue (MotionPath),
    *   girando con la curva. BUE aparece al despegar y MAD al aterrizar, con rebote.
-   * - 75–100%: los contadores suben (0 → 10.085 km, 0 → 12 h) y la bajada entra por líneas.
+   *   Los contadores suben a la vez que el avión avanza (0 → 10.085 km, 0 → 12 h), con su
+   *   misma curva: a mitad de ruta marcan la mitad (pedido de Sami, 09/12/2026).
+   * - 75–100%: la bajada entra por líneas.
    */
   private async animate(): Promise<void> {
     if (this.motion.reducedMotion) return;
@@ -335,23 +339,8 @@ export class AboutMove {
           .from(to, { scale: 0, transformOrigin: '50% 50%', ease: EASE.spring, duration: 0.6 }, 4.6)
           .from(lines.lines, { yPercent: 100, stagger: 0.3, duration: 1, ease: EASE.out }, 5);
 
-        // "10.058" → 10058 y sin sufijo; "12 h" → 12 y " h".
-        for (const value of values) {
-          const text = value.textContent?.trim() ?? '';
-          const end = Number(text.replace(/\D/g, ''));
-          const suffix = text.replace(/[\d.]/g, '');
-          const stat = { value: 0 };
-          value.textContent = '0' + suffix;
-          tl.to(
-            stat,
-            {
-              value: end,
-              duration: 1.6,
-              onUpdate: () => (value.textContent = withThousands(Math.round(stat.value)) + suffix),
-            },
-            5,
-          );
-        }
+        // Mismo tramo (0–5) y misma curva que el avión: las cifras van con él.
+        this.countWithFlight(gsap, tl, values, 5);
 
         // Los triggers de las secciones de abajo se calcularon sin este pin: se recalculan.
         ScrollTrigger.refresh();
@@ -365,33 +354,20 @@ export class AboutMove {
       });
 
       // Tablet y móvil, sin pin (nota «Adaptación móvil»): la ruta se dibuja y el avión la
-      // recorre con un scrub normal mientras la ruta cruza la pantalla; las cifras cuentan una vez.
+      // recorre con un scrub normal mientras la ruta cruza la pantalla; las cifras van con él.
       gsap.matchMedia().add('(max-width: 1023px)', () => {
         const route = root.querySelector<HTMLElement>('.route');
         plane.removeAttribute('transform');
-        gsap
-          .timeline({
-            defaults: { ease: EASE.scrub },
-            // invalidateOnRefresh: si cambia la geometría (al girar el móvil), se recalcula el recorrido.
-            scrollTrigger: { trigger: route, start: 'top 85%', end: 'bottom 40%', scrub: true, invalidateOnRefresh: true },
-          })
-          .fromTo(reveal, { drawSVG: '0%' }, { drawSVG: '100%' }, 0)
-          .to(plane, { motionPath: { path: line, align: line, alignOrigin: [0.5, 0.5], autoRotate: 90 }, immediateRender: true }, 0);
-
-        for (const value of values) {
-          const text = value.textContent?.trim() ?? '';
-          const end = Number(text.replace(/\D/g, ''));
-          const suffix = text.replace(/[\d.]/g, '');
-          const stat = { value: 0 };
-          value.textContent = '0' + suffix;
-          gsap.to(stat, {
-            value: end,
-            duration: 1.6,
-            ease: 'power2.out',
-            onUpdate: () => (value.textContent = withThousands(Math.round(stat.value)) + suffix),
-            scrollTrigger: { trigger: value, start: 'top bottom', once: true },
-          });
-        }
+        const mobileFlight = gsap.timeline({
+          defaults: { ease: EASE.scrub },
+          // invalidateOnRefresh: si cambia la geometría (al girar el móvil), se recalcula el recorrido.
+          scrollTrigger: { trigger: route, start: 'top 85%', end: 'bottom 40%', scrub: true, invalidateOnRefresh: true },
+        });
+        mobileFlight
+          .fromTo(reveal, { drawSVG: '0%' }, { drawSVG: '100%', duration: 1 }, 0)
+          .to(plane, { motionPath: { path: line, align: line, alignOrigin: [0.5, 0.5], autoRotate: 90 }, duration: 1, immediateRender: true }, 0);
+        // También aquí las cifras van con el avión (la timeline dura 1).
+        this.countWithFlight(gsap, mobileFlight, values, 1);
 
         return () => {
           plane.setAttribute('transform', this.geo().planeRest);
@@ -399,6 +375,36 @@ export class AboutMove {
         };
       });
     }, root);
+  }
+
+  /**
+   * Las cifras suben de 0 a su valor en el tramo [0, duration] de la timeline `flight`, el mismo
+   * que recorre el avión y con su misma curva: así los kilómetros y las horas avanzan con él.
+   * "10.085" → 10085 sin sufijo; "12 h" → 12 y " h".
+   */
+  private countWithFlight(
+    gsap: typeof import('gsap').gsap,
+    flight: gsap.core.Timeline,
+    values: HTMLElement[],
+    duration: number,
+  ): void {
+    values.forEach((value, i) => {
+      const text = this.content.stats[i].value;
+      const end = Number(text.replace(/\D/g, ''));
+      const suffix = text.replace(/[\d.]/g, '');
+      const stat = { value: 0 };
+      value.textContent = '0' + suffix;
+      flight.to(
+        stat,
+        {
+          value: end,
+          duration,
+          ease: EASE.scrub,
+          onUpdate: () => (value.textContent = withThousands(Math.round(stat.value)) + suffix),
+        },
+        0,
+      );
+    });
   }
 }
 

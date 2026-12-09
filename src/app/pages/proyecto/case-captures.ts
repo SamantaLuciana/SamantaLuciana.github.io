@@ -190,6 +190,11 @@ import { CaseStudy } from '../../data/models';
     .text--end .paragraphs {
       align-items: flex-end;
     }
+    /* Alineado a la derecha, todos los párrafos van en la columna de la entradilla, con su mismo
+       ancho (pedido de Sami, 09/12/2026): si no, los siguientes ocupaban todo el ancho. */
+    .text--end .paragraphs p {
+      max-width: 664px;
+    }
     .paragraphs p {
       width: 100%;
       margin: 0;

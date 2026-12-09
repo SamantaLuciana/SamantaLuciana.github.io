@@ -38,8 +38,13 @@ export class ScrollService {
    * reducido, o aún sin cargar), el scroll nativo, suave o instantáneo según el CSS de html.
    */
   toSection(id: string): void {
-    const element = this.document.getElementById(id);
-    if (!element) return;
+    const section = this.document.getElementById(id);
+    if (!section) return;
+    // Una sección fijada por GSAP (pin) va envuelta en un "pin-spacer" que ocupa todo su
+    // recorrido. Mientras está fijada, su posición no es la de la página: se va al envoltorio,
+    // que sí empieza donde empieza la sección (si no, desde abajo se caía a mitad de las fotos).
+    const spacer = section.parentElement;
+    const element = spacer?.classList.contains('pin-spacer') ? spacer : section;
     if (!this.motion.scrollTo(element)) element.scrollIntoView();
   }
 

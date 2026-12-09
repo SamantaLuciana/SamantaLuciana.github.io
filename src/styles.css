@@ -233,3 +233,11 @@ a {
     --radius-xl: var(--radius-lg);
   }
 }
+
+/* Sin barra de desplazamiento visible: se desplaza igual con rueda, teclado y dedo. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}

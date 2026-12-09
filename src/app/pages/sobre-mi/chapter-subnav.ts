@@ -159,41 +159,39 @@ export class ChapterSubnav {
       gsap.matchMedia().add('(min-width: 1024px)', () => {
         this.moveFill(0, false);
 
-        // Visible desde que la primera galería llega arriba hasta que la última se va.
-        // Visible desde que la primera galería llega arriba hasta que la última se va. Son dos
-        // triggers y no uno de "first" a "last": la primera galería está fijada (pin) y un único
-        // trigger calculaba su final sin el espacio que añade el pin.
-        // refreshPriority -1: se recalculan después de los de las galerías, que pueden fijar
-        // secciones y añadir espacio a la página.
-        ScrollTrigger.create({
-          trigger: first,
-          start: 'top top',
-          refreshPriority: -1,
-          onEnter: () => this.visible.set(true),
-          onLeaveBack: () => this.visible.set(false),
-        });
-        ScrollTrigger.create({
-          trigger: last,
-          start: 'bottom top',
-          refreshPriority: -1,
-          onEnter: () => this.visible.set(false),
-          onLeaveBack: () => this.visible.set(true),
-        });
-
-        // La chip activa es la de la galería que ocupa el centro de la pantalla. Se pasa el
-        // elemento y no "#id": dentro de gsap.context un selector se busca solo en este componente.
-        chips.forEach((chip, index) => {
-          const gallery = this.document.getElementById(chip.target);
-          if (!gallery) return;
-          ScrollTrigger.create({
-            trigger: gallery,
-            start: 'top center',
-            end: 'bottom center',
-            refreshPriority: -1,
-            onToggle: (self) => {
-              if (self.isActive) this.moveFill(index, true);
-            },
+        // La chip activa es la última galería cuyo comienzo ya pasó el centro de la pantalla.
+        // Se mide en vivo en cada scroll, y no con un trigger "top/bottom center" por galería:
+        // las galerías se fijan (pin) mientras sus fotos pasan de lado, y un trigger sobre la
+        // sección fijada daba la galería por terminada al poco de empezar el pin (Cultura se
+        // apagaba enseguida y, al volver desde Comida, no se marcaba hasta pasar todas las fotos).
+        // Con el pin, la sección va envuelta en un "pin-spacer" que ocupa todo su recorrido: se
+        // mide ese envoltorio (se busca en cada pasada: el pin puede crearse después que esto).
+        // El subíndice se ve desde que la primera galería llega arriba (con 1px de margen: al
+        // saltar a ella con su chip, el scroll se queda justo en ese punto) hasta que la última
+        // se va por arriba.
+        const galleries = chips.map((chip) => this.document.getElementById(chip.target));
+        const boxOf = (gallery: HTMLElement | null) => {
+          const spacer = gallery?.parentElement;
+          return (spacer?.classList.contains('pin-spacer') ? spacer : gallery)?.getBoundingClientRect();
+        };
+        const update = () => {
+          const center = innerHeight / 2;
+          let current = 0;
+          galleries.forEach((gallery, index) => {
+            const box = boxOf(gallery);
+            if (box && box.top <= center) current = index;
           });
+          if (current !== this.active()) this.moveFill(current, true);
+          const start = boxOf(first);
+          const end = boxOf(last);
+          this.visible.set(!!start && !!end && start.top <= 1 && end.bottom > 0);
+        };
+        ScrollTrigger.create({
+          start: 0,
+          end: 'max',
+          refreshPriority: -1,
+          onUpdate: update,
+          onRefresh: update,
         });
 
         return () => this.visible.set(false);
