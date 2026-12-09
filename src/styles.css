@@ -241,3 +241,39 @@ html {
 html::-webkit-scrollbar {
   display: none;
 }
+
+/* Preloader (spec 016, «lluvia de mates»). La capa beige está en index.html para verse desde el
+   primer pintado; el servicio Preloader le hace caer mates y la baja como un telón. */
+.sin-preloader .preloader {
+  display: none;
+}
+/* Mientras está, la página de debajo no se desplaza. */
+.con-preloader:has(.preloader) {
+  overflow: hidden;
+}
+.preloader {
+  --preloader-y: -9999px;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background: var(--color-bg-canvas);
+  /* Telón: lo que queda por encima de --preloader-y ya se ha ido y deja ver la página. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--preloader-y), #000 var(--preloader-y));
+  mask-image: linear-gradient(to bottom, transparent var(--preloader-y), #000 var(--preloader-y));
+  cursor: pointer;
+}
+/* Cada mate empieza escondido encima de la pantalla; el servicio lo hace caer. */
+.preloader__mate {
+  position: absolute;
+  top: 0;
+  height: auto;
+  translate: 0 -100%;
+  pointer-events: none;
+  user-select: none;
+}
+/* Movimiento reducido: sin lluvia ni telón; la capa se va con un fundido. */
+.preloader--fade {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}

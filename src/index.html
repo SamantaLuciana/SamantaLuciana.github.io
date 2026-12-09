@@ -10,8 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <!-- Preloader (spec 016): sale en la primera carga de cada visita; en localhost o con
+       ?preloader, siempre. Si no toca, se esconde antes del primer pintado. -->
+  <script>
+    (function () {
+      var forzar = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]preloader\b/.test(location.search);
+      var visto = false;
+      try { visto = sessionStorage.getItem('preloader-visto') === '1'; } catch (e) {}
+      document.documentElement.classList.add(visto && !forzar ? 'sin-preloader' : 'con-preloader');
+    })();
+  </script>
 </head>
 <body>
+  <div id="preloader" class="preloader" aria-hidden="true"></div>
   <app-root></app-root>
 </body>
 </html>

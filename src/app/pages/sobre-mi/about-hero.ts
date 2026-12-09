@@ -5,6 +5,7 @@ import { Polaroid } from '../../components/polaroid';
 import { ABOUT_HERO } from '../../data/about';
 import { DURATION, EASE, SCRUB, STAGGER } from '../../data/motion';
 import { MotionService } from '../../services/motion';
+import { Preloader } from '../../services/preloader';
 import { ScrollService } from '../../services/scroll';
 
 @Component({
@@ -74,7 +75,9 @@ import { ScrollService } from '../../services/scroll';
           <h1>
             @for (line of content.titleLines; track line) {
               <!-- Cada línea sube desde dentro de una máscara (overflow recortado). -->
-              <span class="line"><span class="line-inner">{{ line }}</span></span>
+              <span class="line"
+                ><span class="line-inner">{{ line }}</span></span
+              >
             }
           </h1>
         </div>
@@ -85,7 +88,9 @@ import { ScrollService } from '../../services/scroll';
             <ol>
               @for (chapter of content.index; track chapter.target) {
                 <li>
-                  <a [href]="'#' + chapter.target" (click)="goTo(chapter.target, $event)">{{ chapter.label }}</a>
+                  <a [href]="'#' + chapter.target" (click)="goTo(chapter.target, $event)">{{
+                    chapter.label
+                  }}</a>
                 </li>
               }
               <li aria-hidden="true">↓ Scroll</li>
@@ -281,6 +286,7 @@ import { ScrollService } from '../../services/scroll';
 export class AboutHero {
   private readonly scroll = inject(ScrollService);
   private readonly motion = inject(MotionService);
+  private readonly preloader = inject(Preloader);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly content = ABOUT_HERO;
@@ -322,22 +328,28 @@ export class AboutHero {
     const section = root.querySelector<HTMLElement>('section');
 
     this.context = gsap.context(() => {
-      // Entrada, en cualquier tamaño de pantalla.
-      gsap.from(lines, {
-        yPercent: 110,
-        duration: DURATION.slow,
-        ease: EASE.reveal,
-        stagger: 0.12,
-      });
-      gsap.from(falls, {
-        y: -120,
-        rotation: (index: number) => (index % 2 === 0 ? -20 : 20),
-        opacity: 0,
-        duration: DURATION.slow,
-        ease: EASE.spring,
-        stagger: 0.1,
-        delay: 0.3,
-      });
+      // Entrada, en cualquier tamaño de pantalla. En pausa hasta que el preloader empieza a
+      // abrirse (spec 016): si no, ocurriría debajo de él.
+      const entrance = [
+        gsap.from(lines, {
+          yPercent: 110,
+          duration: DURATION.slow,
+          ease: EASE.reveal,
+          stagger: 0.12,
+          paused: true,
+        }),
+        gsap.from(falls, {
+          y: -120,
+          rotation: (index: number) => (index % 2 === 0 ? -20 : 20),
+          opacity: 0,
+          duration: DURATION.slow,
+          ease: EASE.spring,
+          stagger: 0.1,
+          delay: 0.3,
+          paused: true,
+        }),
+      ];
+      void this.preloader.opening.then(() => entrance.forEach((tween) => tween.play()));
 
       // Scroll: pins y parallax solo desde 1024px.
       gsap.matchMedia().add('(min-width: 1024px)', () => {
