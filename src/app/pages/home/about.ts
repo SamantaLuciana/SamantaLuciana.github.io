@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { Button } from '../../components/button';
 import { SKILLS } from '../../data/skills';
-import { SkillCard } from './skill-card';
+import { FileteadoCard } from '../../components/fileteado-card';
 
 @Component({
   selector: 'app-about',
-  imports: [Button, SkillCard],
+  imports: [Button, FileteadoCard],
   template: `
     <section>
       <div class="stage">
@@ -22,7 +22,15 @@ import { SkillCard } from './skill-card';
 
         <ul class="skills" role="list">
           @for (skill of skills; track skill.title) {
-            <li><app-skill-card [skill]="skill" /></li>
+            <li>
+              <app-fileteado-card [theme]="skill.theme" [pattern]="skill.pattern" [heading]="skill.title">
+                <ul role="list">
+                  @for (item of skill.items; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </app-fileteado-card>
+            </li>
           }
         </ul>
       </div>
@@ -66,6 +74,17 @@ import { SkillCard } from './skill-card';
       padding: 0;
       list-style: none;
     }
+    /* Tarjeta · Fileteado (spec 015): título arriba y lista abajo, a 140px. */
+    app-fileteado-card {
+      gap: var(--spacing-35);
+      height: 100%;
+    }
+    app-fileteado-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-weight: var(--font-weight-bold);
+    }
 
     @media (max-width: 1100px) {
       .stage {
@@ -102,6 +121,11 @@ import { SkillCard } from './skill-card';
       }
       .skills {
         gap: var(--spacing-4);
+      }
+      /* Paper, «Home — Móvil» · Ingredientes: relleno de 32px. */
+      app-fileteado-card {
+        --fileteado-card-padding: var(--spacing-card);
+        gap: var(--spacing-12);
       }
     }
   `,

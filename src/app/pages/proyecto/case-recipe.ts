@@ -1,10 +1,11 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+import { FileteadoCard } from '../../components/fileteado-card';
 import { CaseStudy } from '../../data/models';
 
 @Component({
   selector: 'app-case-recipe',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, FileteadoCard],
   template: `
     <section>
       <div class="stage">
@@ -37,11 +38,14 @@ import { CaseStudy } from '../../data/models';
         </ol>
 
         <div class="detail">
-          <article class="highlight">
-            <img class="pattern" src="images/fileteado-1.svg" alt="" width="560" height="560" />
-            <p class="label">{{ recipe().highlight.label }}</p>
+          <app-fileteado-card
+            class="highlight"
+            theme="pink"
+            [pattern]="{ src: 'images/fileteado-1.svg', left: -120, top: -40 }"
+            [label]="recipe().highlight.label"
+          >
             <p class="big">{{ recipe().highlight.text }}</p>
-          </article>
+          </app-fileteado-card>
           <figure class="code">
             <img class="pattern pattern--a" src="images/fileteado-4.svg" alt="" width="1080" height="1080" />
             <img class="pattern pattern--b" src="images/fileteado-4.svg" alt="" width="1080" height="1080" />
@@ -139,42 +143,30 @@ import { CaseStudy } from '../../data/models';
       display: flex;
       gap: var(--spacing-6);
     }
-    .highlight,
+    /* Tarjeta · Fileteado (spec 015): etiqueta arriba y frase abajo. */
+    .highlight {
+      flex: 1;
+      gap: var(--spacing-6);
+      justify-content: space-between;
+    }
     .code {
       position: relative;
       overflow: clip;
       margin: 0;
       padding: var(--spacing-10);
       border-radius: var(--radius-lg);
-    }
-    .highlight {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      gap: var(--spacing-6);
-      justify-content: space-between;
-      background: var(--color-brand-primary);
-    }
-    .code {
       flex-shrink: 0;
       width: 760px;
       border: 1px solid var(--color-border-inverse);
       background: var(--color-bg-code);
     }
+    /* El fileteado de la caja de código (no es una Tarjeta · Fileteado, spec 015). */
     .pattern {
       position: absolute;
       max-width: none;
       mix-blend-mode: soft-light;
       opacity: 0.2;
       pointer-events: none;
-    }
-    /* Crece lo justo para cubrir la tarjeta (más el desplazamiento hacia la izquierda): en anchos intermedios las tarjetas miden más de 560px y quedaba una franja lisa. */
-    .highlight .pattern {
-      top: -40px;
-      left: -120px;
-      width: max(560px, calc(100% + 130px));
-      height: auto;
-      aspect-ratio: 1;
     }
     .code .pattern {
       top: -120px;
@@ -188,20 +180,8 @@ import { CaseStudy } from '../../data/models';
     .pattern--b {
       left: 551px;
     }
-    .label,
     .big {
-      position: relative;
       margin: 0;
-    }
-    .label {
-      color: var(--color-text-primary);
-      font-size: var(--text-caption);
-      font-weight: var(--font-weight-medium);
-      letter-spacing: var(--tracking-caps);
-      line-height: var(--leading-snug);
-      text-transform: uppercase;
-    }
-    .big {
       color: var(--color-text-on-brand);
       font-size: var(--text-heading-sm);
       font-weight: var(--font-weight-bold);
@@ -296,11 +276,6 @@ import { CaseStudy } from '../../data/models';
       }
       .highlight {
         gap: var(--spacing-10);
-        padding: 28px;
-        border-radius: 32px;
-      }
-      .label {
-        line-height: var(--leading-snug);
       }
       .big {
         font-size: var(--text-lead);

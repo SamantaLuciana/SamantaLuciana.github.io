@@ -1,14 +1,9 @@
 import { Component, computed, input } from '@angular/core';
+import { FileteadoCard, FileteadoPattern } from '../../components/fileteado-card';
 import { CaseStudy, MetricTheme } from '../../data/models';
 
-interface Pattern {
-  src: string;
-  left: number;
-  top: number;
-}
-
 /** Fileteado de fondo de cada tarjeta, según su color. */
-const PATTERNS: Record<MetricTheme, Pattern> = {
+const PATTERNS: Record<MetricTheme, FileteadoPattern> = {
   teal: { src: 'images/fileteado-2.svg', left: 0, top: 0 },
   pink: { src: 'images/fileteado-1.svg', left: -60, top: -150 },
   orange: { src: 'images/fileteado-3.svg', left: -48, top: -17 },
@@ -16,6 +11,7 @@ const PATTERNS: Record<MetricTheme, Pattern> = {
 
 @Component({
   selector: 'app-case-results',
+  imports: [FileteadoCard],
   template: `
     <section>
       <div class="stage">
@@ -29,18 +25,11 @@ const PATTERNS: Record<MetricTheme, Pattern> = {
 
         <ul class="metrics" role="list">
           @for (metric of metrics(); track metric.value) {
-            <li [class]="'metric metric--' + metric.theme">
-              <img
-                class="pattern"
-                [src]="metric.pattern.src"
-                alt=""
-                width="560"
-                height="560"
-                [style.left.px]="metric.pattern.left"
-                [style.top.px]="metric.pattern.top"
-              />
-              <p class="value">{{ metric.value }}</p>
-              <p class="label">{{ metric.label }}</p>
+            <li>
+              <app-fileteado-card [theme]="metric.theme" [pattern]="metric.pattern">
+                <p class="value">{{ metric.value }}</p>
+                <p class="text">{{ metric.label }}</p>
+              </app-fileteado-card>
             </li>
           }
         </ul>
@@ -103,40 +92,15 @@ const PATTERNS: Record<MetricTheme, Pattern> = {
       padding: 0;
       list-style: none;
     }
-    .metric {
-      position: relative;
-      display: flex;
-      flex-direction: column;
+    /* Tarjeta · Fileteado (spec 015). La cifra no es un título: se queda grande (96px). */
+    app-fileteado-card {
       justify-content: space-between;
       gap: var(--spacing-8);
+      height: 100%;
       min-height: 360px;
-      overflow: clip;
-      padding: var(--spacing-10);
-      border-radius: var(--radius-lg);
-      color: var(--color-text-primary);
-    }
-    .metric--teal {
-      background: var(--color-brand-secondary);
-    }
-    .metric--pink {
-      background: var(--color-brand-primary);
-    }
-    .metric--orange {
-      background: var(--color-brand-tertiary);
-    }
-    /* Crece lo justo para cubrir la tarjeta (más el desplazamiento hacia la izquierda): en anchos intermedios las tarjetas miden más de 560px y quedaba una franja lisa. */
-    .pattern {
-      position: absolute;
-      width: max(560px, calc(100% + 60px));
-      height: auto;
-      aspect-ratio: 1;
-      max-width: none;
-      mix-blend-mode: soft-light;
-      opacity: 0.2;
-      pointer-events: none;
     }
     .value,
-    .label {
+    .text {
       position: relative;
       margin: 0;
     }
@@ -147,11 +111,12 @@ const PATTERNS: Record<MetricTheme, Pattern> = {
       line-height: var(--leading-display);
     }
     /* El blanco solo cumple como texto decorativo grande sobre turquesa y rosa. */
-    .metric--teal .value,
-    .metric--pink .value {
+    .theme-teal .value,
+    .theme-pink .value {
       color: var(--color-text-on-brand);
     }
-    .label {
+    /* No se llama .label: la clase global de styles.css la pondría en mayúsculas. */
+    .text {
       font-size: var(--text-body-lg);
       line-height: var(--leading-snug);
     }
@@ -231,10 +196,9 @@ const PATTERNS: Record<MetricTheme, Pattern> = {
       .metrics {
         gap: var(--spacing-4);
       }
-      .metric {
+      app-fileteado-card {
         gap: 0;
         min-height: 220px;
-        padding: 28px;
       }
       .quote {
         flex-direction: column;
