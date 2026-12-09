@@ -1,16 +1,18 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, Component, computed, inject, input } from '@angular/core';
+import { afterNextRender, booleanAttribute, Component, computed, inject, input, isDevMode } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScrollService } from '../services/scroll';
 import { Bubble } from './bubble';
 
-export type ButtonVariant = 'dark' | 'light' | 'pink' | 'outline';
-export type ButtonSize = 'md' | 'lg';
+/**
+ * Variantes con los nombres de Paper («Sistema · Componentes»): button-cta / light|dark y
+ * button-contact / outline|primary. El tamaño va con el componente: CTA 18/28, contacto 16/26.
+ */
+export type ButtonVariant = 'cta-light' | 'cta-dark' | 'contact-outline' | 'contact-primary';
 
 @Component({
   selector: 'app-button',
   imports: [RouterLink, NgTemplateOutlet, Bubble],
-  host: { class: 'app-button' },
   template: `
     <!-- Paper, «Sistema · Componentes» → «Estados · hover y pressed». La burbuja va detrás del
          texto; la flecha son dos copias: una sale por la derecha y la otra entra por la izquierda. -->
@@ -36,7 +38,7 @@ export type ButtonSize = 'md' | 'lg';
     </ng-template>
 
     @if (disabled()) {
-      <span [class]="classes() + ' btn--disabled'" aria-disabled="true">
+      <span [class]="classes() + ' btn--disabled'" role="link" aria-disabled="true">
         <ng-container [ngTemplateOutlet]="content" />
       </span>
     } @else if (section(); as id) {
@@ -89,14 +91,14 @@ export type ButtonSize = 'md' | 'lg';
         color 0.25s 0.05s,
         border-color 0.25s 0.05s;
     }
-    .btn--lg {
-      padding: 18px var(--spacing-8);
-      padding-inline: 28px;
+    /* button-cta: 18/28. button-contact: 16/26. */
+    .btn--cta {
+      padding: 18px 28px;
     }
-    .btn--md {
+    .btn--contact {
       padding: var(--spacing-4) 26px;
     }
-    .btn--dark {
+    .btn--cta-dark {
       --bg: var(--color-bg-inverse);
       --fg: var(--color-text-inverse);
       --bubble: var(--color-brand-primary);
@@ -104,21 +106,21 @@ export type ButtonSize = 'md' | 'lg';
       --ring: var(--color-text-primary);
     }
     /* Sobre fondo oscuro (tarjeta de Recetario), styles.css cambia la burbuja a rosa (D14). */
-    .btn--light {
+    .btn--cta-light {
       --bg: var(--color-bg-surface);
       --fg: var(--color-text-primary);
       --bubble: var(--light-bubble, var(--color-bg-inverse));
       --fg-hover: var(--light-fg-hover, var(--color-text-inverse));
       --ring: var(--light-ring, var(--color-text-primary));
     }
-    .btn--pink {
+    .btn--contact-primary {
       --bg: var(--color-brand-primary);
       --fg: var(--color-text-primary);
       --bubble: var(--color-bg-canvas);
       --fg-hover: var(--color-text-primary);
       --ring: var(--color-text-inverse);
     }
-    .btn--outline {
+    .btn--contact-outline {
       --bg: transparent;
       --fg: var(--color-text-inverse);
       --border: color-mix(in srgb, var(--color-text-inverse) 33%, transparent);
@@ -223,9 +225,6 @@ export type ButtonSize = 'md' | 'lg';
     .btn--disabled .btn__bubble {
       display: none;
     }
-    svg {
-      flex-shrink: 0;
-    }
 
     /* Movimiento reducido: el fondo pasa al color de la burbuja con un fundido, sin círculo que
        crezca ni flecha que se mueva. El pressed se mantiene (R8). */
@@ -256,10 +255,9 @@ export type ButtonSize = 'md' | 'lg';
   `,
 })
 export class Button {
-  /** Ruta interna ('/sobre-mi') o URL externa (https, mailto, archivo). */
-  readonly href = input.required<string>();
-  readonly variant = input<ButtonVariant>('dark');
-  readonly size = input<ButtonSize>('lg');
+  /** Ruta interna ('/sobre-mi') o URL externa (https, mailto, archivo). Solo falta si está apagado. */
+  readonly href = input<string>('');
+  readonly variant = input<ButtonVariant>('cta-dark');
   readonly arrow = input(false, { transform: booleanAttribute });
   readonly download = input(false, { transform: booleanAttribute });
   /** Se muestra como botón apagado y sin enlace (por ejemplo "Próximamente"). */
@@ -268,6 +266,14 @@ export class Button {
   readonly section = input<string>();
 
   private readonly scroll = inject(ScrollService);
+
+  constructor() {
+    if (isDevMode()) {
+      afterNextRender(() => {
+        if (!this.href() && !this.disabled()) console.warn('app-button: falta href (solo puede faltar si está apagado).');
+      });
+    }
+  }
 
   /** Las dos copias de la flecha: la que sale y la que entra. */
   protected readonly arrowCopies = ['out', 'in'] as const;
@@ -279,5 +285,6 @@ export class Button {
 
   protected readonly isInternal = computed(() => this.href().startsWith('/') && !this.download());
   protected readonly isWeb = computed(() => this.href().startsWith('http'));
-  protected readonly classes = computed(() => `btn btn--${this.variant()} btn--${this.size()}`);
+  /** btn--cta o btn--contact (tamaño) y la variante. */
+  protected readonly classes = computed(() => `btn btn--${this.variant().split('-')[0]} btn--${this.variant()}`);
 }

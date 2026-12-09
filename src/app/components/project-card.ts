@@ -25,7 +25,7 @@ import { Button } from './button';
                 Ver proyecto
               </app-button>
             } @else {
-              <app-button href="/" [variant]="buttonVariant()" disabled>Próximamente</app-button>
+              <app-button [variant]="buttonVariant()" disabled>Próximamente</app-button>
             }
           </div>
         </div>
@@ -292,6 +292,6 @@ export class ProjectCard {
   readonly project = input.required<Project>();
 
   protected readonly buttonVariant = computed(() =>
-    this.project().theme === 'orange' ? 'dark' : 'light',
+    this.project().theme === 'orange' ? 'cta-dark' : 'cta-light',
   );
 }

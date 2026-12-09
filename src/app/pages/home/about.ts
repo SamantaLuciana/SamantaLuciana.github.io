@@ -16,7 +16,7 @@ import { SkillCard } from './skill-card';
               Soy Sami, argentina en Madrid. Escribo frontend como se arma un buen asado: sin
               apuro, con buen fuego y pensado para compartir.
             </h2>
-            <app-button href="/sobre-mi" variant="dark" arrow>Conóceme mejor</app-button>
+            <app-button href="/sobre-mi" variant="cta-dark" arrow>Conóceme mejor</app-button>
           </div>
         </div>
 

@@ -21,10 +21,10 @@ import { ScrollService } from '../services/scroll';
             <a [href]="'mailto:' + site.email">{{ site.email }}</a>
           </div>
           <ul role="list" class="links">
-            <li><app-button [href]="site.linkedin" variant="outline" size="md">LinkedIn</app-button></li>
-            <li><app-button [href]="site.github" variant="outline" size="md">GitHub</app-button></li>
+            <li><app-button [href]="site.linkedin" variant="contact-outline">LinkedIn</app-button></li>
+            <li><app-button [href]="site.github" variant="contact-outline">GitHub</app-button></li>
             @if (site.cv; as cv) {
-              <li><app-button [href]="cv" variant="pink" size="md" download>Descargar CV</app-button></li>
+              <li><app-button [href]="cv" variant="contact-primary" download>Descargar CV</app-button></li>
             }
           </ul>
         </div>

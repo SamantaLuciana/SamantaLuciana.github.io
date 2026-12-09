@@ -18,7 +18,7 @@ import { MOBILE } from './mobile-motion';
         <p class="label">{{ content.eyebrow }}</p>
         <h2>{{ content.statement }}</h2>
         <div class="actions">
-          <app-button href="/" section="proyectos" variant="dark" arrow>{{ content.cta }}</app-button>
+          <app-button href="/" section="proyectos" variant="cta-dark" arrow>{{ content.cta }}</app-button>
           <a class="hint" href="#contacto" (click)="goToContact($event)">{{ content.hint }}</a>
         </div>
         <app-sticker [sticker]="content.sticker" />
